@@ -1,0 +1,6 @@
+firstName,lastName,birthDate,phone,email,username,role
+Ada,Lovelace,1990-12-10,206-555-0101,ada@example.com,ada,ADMIN
+Alan,Turing,6/23/1992,206-555-0102,alan@example.com,,
+Grace,Hopper,1988-12-09,206-555-0103,grace@example.com,,
+José,Álvarez,1995-03-14,206-555-0104,jose@example.com,,
+Katherine,"Johnson, Jr.",1991-08-26,,katherine@example.com,,

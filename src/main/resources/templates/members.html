@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Members')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar(false)}"></header>
+
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <form th:action="@{/members}" method="get" role="search" class="search">
+        <input type="search" name="q" id="search" th:value="${q}" placeholder="Search by name"
+               aria-label="Search by name" autocomplete="off" autocorrect="off" spellcheck="false">
+    </form>
+
+    <p class="muted small" id="count">
+        <span id="count-number" th:text="${count}">300</span>
+        <span th:text="${count == 1} ? 'person' : 'people'">people</span>
+    </p>
+
+    <p id="no-results" class="empty" th:classappend="${count > 0 or #strings.isEmpty(q)} ? 'hidden'">
+        No one matches that name.
+    </p>
+    <div class="card empty" th:if="${count <= 1 and #strings.isEmpty(q) and me != null and me.admin}">
+        <p>The directory is empty so far. Add everyone from your spreadsheet:</p>
+        <p><a class="button" th:href="@{/admin/import}">Import spreadsheet</a></p>
+    </div>
+
+    <section th:each="group : ${groups}" class="letter-group">
+        <h2 class="letter" th:text="${group.key}">A</h2>
+        <ul class="people">
+            <li th:each="m : ${group.value}" th:attr="data-name=${m.firstName + ' ' + m.lastName}">
+                <a th:href="@{/members/{id}(id=${m.id})}" class="person">
+                    <img th:if="${m.hasPhoto}" th:src="@{/members/{id}/photo(id=${m.id},v=${m.photoVersion})}"
+                         alt="" class="avatar" loading="lazy" width="44" height="44">
+                    <span th:unless="${m.hasPhoto}" class="avatar initials" th:text="${m.initials}">AL</span>
+                    <span class="name">
+                        <span th:text="${m.firstName}">Ada</span>
+                        <strong th:text="${m.lastName}">Lovelace</strong>
+                    </span>
+                    <span class="chevron" aria-hidden="true">&#8250;</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

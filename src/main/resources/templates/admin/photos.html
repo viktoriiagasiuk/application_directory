@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Upload photos')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar(true)}"></header>
+
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <div class="card" th:if="${result != null and (!#lists.isEmpty(result.added) or !#lists.isEmpty(result.problems))}">
+        <h1>Upload finished</h1>
+        <p><strong th:text="${#lists.size(result.added)}">0</strong> photos saved ·
+            <strong th:text="${#lists.size(result.problems)}">0</strong> problems</p>
+        <ul class="problems" th:unless="${#lists.isEmpty(result.problems)}">
+            <li th:each="p : ${result.problems}" th:text="${p}">x.jpg: nobody has that email</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h1 th:if="${result == null}">Upload photos</h1>
+        <h2 th:unless="${result == null}">Upload more</h2>
+        <p>Name each photo after the person's email address, for example
+            <code>ada@example.com.jpg</code>. JPEG or PNG, up to 15 MB each.
+            A new photo replaces the old one.</p>
+        <p class="muted small">Upload up to about 30 photos at a time. Photos are cropped to a square and
+            made smaller automatically. To change one person's photo, open their profile instead.</p>
+        <form th:action="@{/admin/photos}" method="post" enctype="multipart/form-data" class="stack">
+            <label>Photos
+                <input type="file" name="photos" accept="image/jpeg,image/png" multiple required>
+            </label>
+            <button type="submit" class="button">Upload</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

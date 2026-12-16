@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Add person')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar(true)}"></header>
+
+<main class="page">
+    <div class="card narrow">
+        <h1>Add person</h1>
+        <p th:if="${error}" class="flash error" role="alert" th:text="${error}">Error</p>
+
+        <form th:action="@{/admin/members}" th:object="${form}" method="post"
+              enctype="multipart/form-data" class="stack">
+            <label>First name
+                <input type="text" th:field="*{firstName}" autocomplete="off" required>
+                <span class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span>
+            </label>
+            <label>Last name
+                <input type="text" th:field="*{lastName}" autocomplete="off" required>
+                <span class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span>
+            </label>
+            <label>Birth date <span class="muted small">(used to show age)</span>
+                <input type="date" th:field="*{birthDate}">
+                <span class="field-error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></span>
+            </label>
+            <label>Phone number
+                <input type="tel" th:field="*{phone}" autocomplete="off">
+                <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+            </label>
+            <label>Email
+                <input type="email" th:field="*{email}" autocomplete="off" autocapitalize="none" required>
+                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </label>
+            <label>Username <span class="muted small">(leave empty to use the email)</span>
+                <input type="text" th:field="*{username}" autocomplete="off" autocapitalize="none">
+            </label>
+            <label>Picture <span class="muted small">(JPEG or PNG)</span>
+                <input type="file" name="photo" accept="image/jpeg,image/png">
+            </label>
+            <label>Role
+                <select th:field="*{role}">
+                    <option value="USER">Member (can view)</option>
+                    <option value="ADMIN">Administrator (can add and delete)</option>
+                </select>
+            </label>
+            <button type="submit" class="button">Add to directory</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

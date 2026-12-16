@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head(${member.fullName})}"></head>
+<body>
+<header th:replace="~{fragments :: topbar(true)}"></header>
+
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <section class="profile">
+        <img th:if="${member.hasPhoto}" th:src="@{/members/{id}/photo(id=${member.id},v=${member.photoVersion})}"
+             th:alt="'Photo of ' + ${member.fullName}" class="photo" width="200" height="200">
+        <span th:unless="${member.hasPhoto}" class="photo initials" th:text="${member.initials}">AL</span>
+        <h1 th:text="${member.fullName}">Ada Lovelace</h1>
+        <p class="muted" th:if="${member.age != null}" th:text="'Age ' + ${member.age}">Age 36</p>
+    </section>
+
+    <ul class="details card">
+        <li th:if="${member.phone}">
+            <span class="label">Phone</span>
+            <a th:href="'tel:' + ${#strings.replace(member.phone, ' ', '')}" th:text="${member.phone}">206-555-0101</a>
+        </li>
+        <li>
+            <span class="label">Email</span>
+            <a th:href="'mailto:' + ${member.email}" th:text="${member.email}">ada@example.com</a>
+        </li>
+    </ul>
+
+    <div class="actions" th:if="${member.phone}">
+        <a class="button" th:href="'tel:' + ${#strings.replace(member.phone, ' ', '')}">Call</a>
+        <a class="button secondary" th:href="'sms:' + ${#strings.replace(member.phone, ' ', '')}">Text</a>
+    </div>
+
+    <section class="card admin" th:if="${me != null and me.admin}">
+        <h2>Administrator</h2>
+        <p class="muted small">
+            Username: <strong th:text="${member.username}">ada@example.com</strong> ·
+            Role: <span th:text="${member.role}">USER</span>
+            <span th:if="${member.mustChangePassword}"> · Has not set a password yet</span>
+        </p>
+        <form th:action="@{/admin/members/{id}/photo(id=${member.id})}" method="post"
+              enctype="multipart/form-data" class="stack photo-form">
+            <label><span th:text="${member.hasPhoto} ? 'Change photo' : 'Add photo'">Change photo</span>
+                <input type="file" name="photo" accept="image/jpeg,image/png" required>
+            </label>
+            <button type="submit" class="button secondary">Save photo</button>
+        </form>
+        <form th:action="@{/admin/members/{id}/reset-password(id=${member.id})}" method="post"
+              data-confirm="Give this person a new temporary password? Their current password will stop working.">
+            <button type="submit" class="button secondary">Reset password</button>
+        </form>
+        <form th:if="${member.id != me.id}" th:action="@{/admin/members/{id}/delete(id=${member.id})}" method="post"
+              th:attr="data-confirm='Remove ' + ${member.fullName} + ' from the directory? This cannot be undone.'">
+            <button type="submit" class="button danger">Delete from directory</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

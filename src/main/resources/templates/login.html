@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body class="centered">
+<main class="card narrow">
+    <img th:src="@{/icons/icon-192.png}" alt="" class="logo" width="64" height="64">
+    <h1>Directory</h1>
+    <p class="muted">Members only. Sign in to continue.</p>
+
+    <p th:if="${param.error}" class="flash error" role="alert">
+        Wrong username or password. After 5 wrong tries, sign-in is paused for 15 minutes.
+    </p>
+    <p th:if="${param.logout}" class="flash ok" role="status">You have been signed out.</p>
+    <p th:if="${param.expired}" class="flash error" role="alert">The page was open too long. Please sign in again.</p>
+    <p th:if="${param.removed}" class="flash error" role="alert">Your account no longer has access.</p>
+
+    <form th:action="@{/login}" method="post" class="stack">
+        <label>Username or email
+            <input type="text" name="username" autocomplete="username" autocapitalize="none"
+                   autocorrect="off" spellcheck="false" required autofocus>
+        </label>
+        <label>Password
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <label class="check">
+            <input type="checkbox" name="remember-me" checked> Keep me signed in on this phone
+        </label>
+        <button type="submit" class="button">Sign in</button>
+    </form>
+    <p class="muted small">Forgot your password? Ask the administrator to reset it.</p>
+</main>
+</body>
+</html>

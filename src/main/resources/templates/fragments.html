@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1f4e79">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Directory">
+    <title th:text="${title} + ' · Directory'">Directory</title>
+    <link rel="manifest" th:href="@{/manifest.webmanifest}">
+    <link rel="icon" type="image/png" th:href="@{/icons/icon-192.png}">
+    <link rel="apple-touch-icon" th:href="@{/icons/apple-touch-icon.png}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+
+<header th:fragment="topbar(back)" class="topbar">
+    <a th:if="${back}" th:href="@{/members}" class="icon-button" aria-label="Back to list">&#8249;</a>
+    <a th:unless="${back}" th:href="@{/members}" class="brand">Directory</a>
+    <span class="spacer"></span>
+    <a th:if="${me != null and me.admin}" th:href="@{/admin/members/new}" class="button small">+ Add</a>
+    <details class="menu" th:if="${me != null}">
+        <summary aria-label="Account menu" th:text="${me.initials}">AL</summary>
+        <div class="menu-panel">
+            <p class="muted" th:text="${me.fullName}">Ada Lovelace</p>
+            <a th:href="@{/account/password}">Change password</a>
+            <th:block th:if="${me.admin}">
+                <a th:href="@{/admin/members/new}">Add person</a>
+                <a th:href="@{/admin/import}">Import spreadsheet</a>
+                <a th:href="@{/admin/photos}">Upload photos</a>
+            </th:block>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link">Sign out</button>
+            </form>
+        </div>
+    </details>
+</header>
+
+<div th:fragment="flash">
+    <p th:if="${message}" class="flash ok" role="status" th:text="${message}">Saved.</p>
+    <p th:if="${error}" class="flash error" role="alert" th:text="${error}">Something went wrong.</p>
+    <p th:if="${param.expired}" class="flash error" role="alert">
+        The page was open for a long time, so nothing was saved. Please try again.
+    </p>
+</div>
+
+</body>
+</html>

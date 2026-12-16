@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Import spreadsheet')}"></head>
+<body>
+<header th:replace="~{fragments :: topbar(true)}"></header>
+
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+
+    <div class="card" th:if="${result != null}">
+        <h1>Import finished</h1>
+        <p>
+            <strong th:text="${result.imported}">0</strong> added ·
+            <strong th:text="${result.existing}">0</strong> already in the directory (details updated) ·
+            <strong th:text="${#lists.size(result.problems)}">0</strong> problems
+        </p>
+        <ul class="problems" th:unless="${#lists.isEmpty(result.problems)}">
+            <li th:each="p : ${result.problems}" th:text="${p}">line 4: bad date</li>
+        </ul>
+        <p class="muted small" th:unless="${#lists.isEmpty(result.problems)}">
+            Fix those rows in your spreadsheet and import it again. People already added keep their
+            password; only their details are updated.
+        </p>
+    </div>
+
+    <div class="card highlight" th:if="${pendingPasswords}">
+        <h2>Download the temporary passwords</h2>
+        <p>Each new person needs their username and temporary password to sign in for the first time.
+            Send each person <strong>only their own</strong> line, privately.</p>
+        <p><a class="button" th:href="@{/admin/import/passwords.csv}">Download passwords (CSV)</a></p>
+        <p class="muted small">You can download this only once. Delete the file when everyone has their password.
+            If one gets lost, use “Reset password” on that person's profile.</p>
+    </div>
+    <p th:if="${param.gone}" class="flash error">The passwords were already downloaded. Use “Reset password” on a
+        profile to give someone a new one.</p>
+
+    <div class="card">
+        <h1 th:if="${result == null}">Import spreadsheet</h1>
+        <h2 th:unless="${result == null}">Import another file</h2>
+        <ol class="steps">
+            <li>Make sure the first row has these column names:<br>
+                <code>firstName, lastName, birthDate, phone, email, username, role</code><br>
+                <span class="muted small">Required: firstName, lastName, email. birthDate like 1990-05-31 or
+                    5/31/1990. Put <code>ADMIN</code> in role for administrators. username may be left empty
+                    (the email is used).</span></li>
+            <li>Save it as CSV:<br>
+                <span class="muted small">Excel: File → Save As → “CSV UTF-8”. Google Sheets: File → Download →
+                    CSV. Numbers: File → Export To → CSV.</span></li>
+            <li>Choose the file below. Then add photos with <a th:href="@{/admin/photos}">Upload photos</a>.</li>
+        </ol>
+        <form th:action="@{/admin/import}" method="post" enctype="multipart/form-data" class="stack">
+            <label>CSV file
+                <input type="file" name="file" accept=".csv,text/csv" required>
+            </label>
+            <button type="submit" class="button">Import</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

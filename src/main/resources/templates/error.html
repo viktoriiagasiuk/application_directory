@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body class="centered">
+<main class="card narrow">
+    <h1 th:switch="${status}">
+        <span th:case="403">You don't have access to that page</span>
+        <span th:case="404">Page not found</span>
+        <span th:case="*">Something went wrong</span>
+    </h1>
+    <p class="muted" th:if="${status == 404}">That person may have been removed from the directory.</p>
+    <p><a class="button" th:href="@{/members}">Back to the directory</a></p>
+</main>
+</body>
+</html>
