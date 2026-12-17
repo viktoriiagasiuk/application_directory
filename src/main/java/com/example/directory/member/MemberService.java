@@ -148,7 +148,7 @@ public class MemberService {
     }
 
     /**
-     * Re-import of someone already in the directory: refresh name, birth date and phone.
+     * Re-import of someone already in the directory: refresh name, birthdate and phone.
      * Never changes the username or password. Role can only be raised to ADMIN, never lowered,
      * so an import can't accidentally lock the administrators out.
      *
